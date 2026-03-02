@@ -1,0 +1,64 @@
+---
+import { Code2, Menu, X } from "lucide-astro";
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-brand-200">
+          <Code2 size={24} />
+        </div>
+        <span class="text-xl font-display font-bold tracking-tight">
+          SoftCraft
+        </span>
+      </div>
+
+      <!-- Desktop -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#servicios" class="text-sm font-medium text-slate-600 hover:text-brand-600">Servicios</a>
+        <a href="#odoo" class="text-sm font-medium text-slate-600 hover:text-brand-600">Odoo</a>
+        <a href="#proceso" class="text-sm font-medium text-slate-600 hover:text-brand-600">Proceso</a>
+        <a href="#contacto" class="px-5 py-2.5 bg-brand-600 text-white rounded-full text-sm font-semibold">
+          Contáctanos
+        </a>
+      </div>
+
+      <!-- Mobile Button -->
+      <button id="menu-btn" class="md:hidden">
+        <Menu id="icon-open" size={24} />
+        <X id="icon-close" size={24} class="hidden" />
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu"
+       class="hidden md:hidden bg-white border-b border-slate-200 overflow-hidden">
+    <div class="px-4 py-6 space-y-4">
+      <a href="#servicios" class="block text-lg font-medium text-slate-600">Servicios</a>
+      <a href="#odoo" class="block text-lg font-medium text-slate-600">Odoo</a>
+      <a href="#proceso" class="block text-lg font-medium text-slate-600">Proceso</a>
+      <a href="#contacto"
+         class="block w-full py-3 bg-brand-600 text-white text-center rounded-xl font-semibold">
+        Contáctanos
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("icon-open");
+  const closeIcon = document.getElementById("icon-close");
+
+  btn?.addEventListener("click", () => {
+    menu?.classList.toggle("hidden");
+    openIcon?.classList.toggle("hidden");
+    closeIcon?.classList.toggle("hidden");
+  });
+</script>

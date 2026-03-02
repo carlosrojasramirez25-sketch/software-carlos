@@ -1,0 +1,66 @@
+---
+import { Code2 } from "lucide-astro";
+---
+
+<footer class="bg-white border-t border-slate-200 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid md:grid-cols-4 gap-12 mb-16">
+
+      <!-- Logo + descripción -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-6">
+          <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white">
+            <Code2 size={24}/>
+          </div>
+          <span class="text-2xl font-display font-bold">
+            SoftCraft
+          </span>
+        </div>
+
+        <p class="text-slate-500 max-w-sm leading-relaxed">
+          Líderes en transformación digital. Ayudamos a empresas a escalar
+          mediante tecnología inteligente y soluciones personalizadas de software.
+        </p>
+      </div>
+
+      <!-- Compañía -->
+      <div>
+        <h4 class="font-bold mb-6">Compañía</h4>
+        <ul class="space-y-4 text-slate-500">
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Sobre Nosotros</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Casos de Éxito</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Carreras</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="font-bold mb-6">Legal</h4>
+        <ul class="space-y-4 text-slate-500">
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Privacidad</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Términos</a></li>
+          <li><a href="#" class="hover:text-brand-600 transition-colors">Cookies</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+
+      <p class="text-slate-400 text-sm">
+        © 2024 SoftCraft Solutions. Todos los derechos reservados.
+      </p>
+
+      <div class="flex gap-6">
+        <div class="w-5 h-5 bg-slate-200 rounded-full"></div>
+        <div class="w-5 h-5 bg-slate-200 rounded-full"></div>
+        <div class="w-5 h-5 bg-slate-200 rounded-full"></div>
+      </div>
+
+    </div>
+
+  </div>
+</footer>

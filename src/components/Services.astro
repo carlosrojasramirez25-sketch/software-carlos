@@ -1,0 +1,113 @@
+---
+import {
+  Layers,
+  Code2,
+  Database,
+  CheckCircle2
+} from "lucide-astro";
+
+const services = [
+  {
+    icon: Layers,
+    title: "Implementación Odoo",
+    description:
+      "Configuramos y personalizamos el ERP más potente del mercado para adaptarlo a tu empresa.",
+    features: ["CRM & Ventas", "Inventario", "Contabilidad", "E-commerce"]
+  },
+  {
+    icon: Code2,
+    title: "Software a la Medida",
+    description:
+      "Desarrollamos soluciones modernas y escalables desde cero.",
+    features: ["Web Apps", "Mobile Apps", "APIs", "Cloud Native"]
+  },
+  {
+    icon: Database,
+    title: "Consultoría IT",
+    description:
+      "Te ayudamos a digitalizar y optimizar tus procesos.",
+    features: ["Auditoría", "Migración", "Seguridad", "Soporte"]
+  }
+];
+---
+
+<section id="servicios" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- TITULO -->
+    <div class="text-center mb-16">
+      <h2 class="text-brand-600 font-bold uppercase text-sm mb-4">
+        Nuestras Soluciones
+      </h2>
+
+      <p class="text-4xl lg:text-5xl font-bold text-slate-900 mb-6">
+        Todo lo que tu empresa necesita para crecer
+      </p>
+
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+        Combinamos Odoo y desarrollo personalizado para crear
+        ecosistemas digitales sin límites.
+      </p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="grid md:grid-cols-3 gap-8">
+
+      {services.map((service) => {
+        const Icon = service.icon;
+
+        return (
+          <div class="service-card p-8 rounded-3xl border border-slate-100
+                      bg-slate-50/50 hover:bg-white
+                      hover:shadow-2xl transition-all group">
+
+            <div class="w-14 h-14 bg-white rounded-2xl
+                        flex items-center justify-center
+                        shadow-sm mb-6">
+              <Icon class="text-brand-600" />
+            </div>
+
+            <h3 class="text-2xl font-bold mb-4">
+              {service.title}
+            </h3>
+
+            <p class="text-slate-600 mb-6">
+              {service.description}
+            </p>
+
+            <ul class="space-y-3">
+              {service.features.map((feature) => (
+                <li class="flex items-center gap-2 text-sm font-medium">
+                  <CheckCircle2 size={16} class="text-brand-500" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+          </div>
+        );
+      })}
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ✅ ANIMACIONES ASTRO -->
+<script type="module">
+  import { animate, inView, stagger } from "motion";
+
+  inView(".service-card", (elements) => {
+    animate(
+      elements,
+      {
+        opacity: [0, 1],
+        transform: ["translateY(40px)", "translateY(0px)"]
+      },
+      {
+        duration: 0.6,
+        delay: stagger(0.15)
+      }
+    );
+  });
+</script>
